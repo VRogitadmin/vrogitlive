@@ -71,7 +71,6 @@ class PartnerRequest extends FormRequest
 
             // 5. Withdrawal
             'is_payout_enabled' => ['boolean'],
-            'withdraw_url' => $url,
             'payout_group' => ['nullable', 'string', 'max:100'],
             'withdrawal_min_amount' => $amount,
             'withdrawal_max_amount' => $amount,
@@ -129,7 +128,7 @@ class PartnerRequest extends FormRequest
     {
         $data = $this->safe()->only([
             'name', 'description', 'return_url', 'callback_url', 'payin_webhook_url', 'payout_webhook_url',
-            'manual_payment_type', 'session_ttl_minutes', 'payout_limit_type', 'withdraw_url', 'payout_group',
+            'manual_payment_type', 'session_ttl_minutes', 'payout_limit_type', 'payout_group',
         ]);
 
         foreach (['is_payin_enabled', 'allow_qr', 'allow_upi', 'allow_bank_transfer', 'is_h2h_enabled', 'is_payout_enabled', 'is_auto_withdrawal', 'is_partial_withdrawal'] as $flag) {
