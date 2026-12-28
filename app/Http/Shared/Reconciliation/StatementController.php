@@ -14,6 +14,7 @@ use App\Domain\Reporting\Period;
 use App\Domain\Transaction\Models\Transaction;
 use App\Http\Controller;
 use App\Http\Shared\Transactions\PaymentHub;
+use App\Support\ListPage;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -52,9 +53,10 @@ class StatementController extends Controller
         $items = $base()
             ->when($statuses !== null, fn (Builder $query) => $query->whereIn('status', (array) $statuses))
             ->with(StatementPresenter::WITH)
+            ->withExists(DeleteStatementEntry::listCheck())
             ->orderByDesc('value_date')
             ->orderByDesc('created_at')
-            ->paginate(50)
+            ->paginate(ListPage::SIZE)
             ->withQueryString();
 
         $rows = [];
