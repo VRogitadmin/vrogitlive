@@ -17,6 +17,7 @@ use App\Domain\PaymentLink\Models\PaymentLink;
 use App\Domain\Payout\Models\PayoutPayment;
 use App\Domain\Platform\Models\Page;
 use App\Domain\Platform\Models\StoredFile;
+use App\Domain\Reconciliation\Models\DailyStatement;
 use App\Domain\Reconciliation\Models\ReconciliationCase;
 use App\Domain\Reconciliation\Models\StatementEntry;
 use App\Domain\Reconciliation\Models\StatementImport;
@@ -96,6 +97,7 @@ class AppServiceProvider extends ServiceProvider
             'webhook_event' => WebhookEvent::class,
             'statement_entry' => StatementEntry::class,
             'statement_import' => StatementImport::class,
+            'daily_statement' => DailyStatement::class,
             'reconciliation_case' => ReconciliationCase::class,
             'settlement' => Settlement::class,
             'adjustment' => Adjustment::class,
